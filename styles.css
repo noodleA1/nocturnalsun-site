@@ -54,9 +54,25 @@ h3 { font-weight: var(--serif-small); }
 .row--first .row__grid { padding-top: 0; border-top: 0; }
 .row--first .row__body { grid-column: -2 / -1; }
 /* Capped so the mission and the clip share one 1920 x 1080 screen. */
-.row--first .shot { max-width: 52rem; }
+.row--first .shot { max-width: 46rem; }
 .mission .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-xl); }
+.byline { margin-top: var(--space-md); max-width: 52ch; font-size: var(--text-sm); color: var(--color-muted); }
+/* The NVIDIA Inception badge, used as supplied: no recolouring, no cropping. */
+.member { display: flex; align-items: center; gap: var(--space-md); margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.member span { max-width: 26ch; text-wrap: balance; }
+.member img { width: auto; height: 64px; }
+
+/* Consulting and beyond the studio: short columns under a hairline */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+.cols--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols > div { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.cols > div > * + * { margin-top: var(--space-sm); }
+.cols p { color: var(--color-ink-2); }
+.tag { font-size: var(--text-sm); color: var(--color-muted); }
+.product__text > .product__desc { font-size: var(--text-md); }
+.for, .product__text > .for { font-size: var(--text-sm); color: var(--color-ink-2); }
+.for span { color: var(--color-muted); }
 
 /* Frames */
 .shot { display: grid; gap: var(--space-sm); margin: 0; }
@@ -112,9 +128,12 @@ h3 { font-weight: var(--serif-small); }
   .row__head { position: static; }
   .footer__links { justify-content: flex-start; }
 }
-@media (max-width: 48rem) {
+/* Five section links need about 52rem beside the wordmark; below that the bar keeps the wordmark and Contact. */
+@media (max-width: 56rem) {
   .nav__links { display: none; }
-  .pages { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .pages, .cols { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
   .row--first { margin-top: var(--space-2xl); }
